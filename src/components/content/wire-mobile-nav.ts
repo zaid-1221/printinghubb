@@ -45,6 +45,21 @@ export function wireMobileNavAnimations(root: ParentNode): () => void {
 
   const cleanups: Array<() => void> = [];
 
+  const drawerContentCapPx = () =>
+    Math.min(nav?.scrollHeight ?? 0, Math.round(window.innerHeight * 0.7));
+
+  const syncDrawerClipHeight = (ms: number) => {
+    if (!mobileDrawer?.classList.contains("is-open") || !clip || !nav) return;
+
+    const target = drawerContentCapPx();
+    const from = clip.getBoundingClientRect().height;
+    if (Math.abs(from - target) < 2) return;
+
+    animateHeight(clip, from, target, ms, () => {
+      clip.style.maxHeight = `${target}px`;
+    });
+  };
+
   const setDrawerOpen = (open: boolean) => {
     if (!mobileDrawer || !clip || !nav || !mobileBtn) return;
 
@@ -74,7 +89,7 @@ export function wireMobileNavAnimations(root: ParentNode): () => void {
     mobileDrawer.classList.add("is-open");
     mobileBtn.setAttribute("aria-expanded", "true");
 
-    const cap = Math.min(nav.scrollHeight, Math.round(window.innerHeight * 0.7));
+    const cap = drawerContentCapPx();
     nav.style.transition = `opacity ${transitionMs(400)}, transform ${transitionMs(DRAWER_MS)}`;
     nav.style.opacity = "0";
     nav.style.transform = "translateY(-8px)";
@@ -115,10 +130,12 @@ export function wireMobileNavAnimations(root: ParentNode): () => void {
         if (willOpen) {
           details.open = true;
           const target = submenuClip.scrollHeight;
+          syncDrawerClipHeight(SUBMENU_MS);
           animateHeight(submenuClip, 0, target, SUBMENU_MS, () => {
             submenuClip.style.maxHeight = "";
             submenuClip.style.transition = "";
             submenuClip.style.overflow = "";
+            syncDrawerClipHeight(0);
           });
         } else {
           const start = submenuClip.scrollHeight;
@@ -127,6 +144,7 @@ export function wireMobileNavAnimations(root: ParentNode): () => void {
             submenuClip.style.maxHeight = "";
             submenuClip.style.transition = "";
             submenuClip.style.overflow = "";
+            syncDrawerClipHeight(SUBMENU_MS);
           });
         }
       };

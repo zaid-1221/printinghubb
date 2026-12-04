@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
+import { wireAccordionGroup } from "@/components/content/wire-accordion-group";
 import { wireHeaderChrome } from "@/components/content/wire-header-chrome";
 import { wireHomeFaqToggle } from "@/components/content/wire-home-faq";
 import { wireScrollReveal } from "@/components/content/wire-scroll-reveal";
@@ -30,10 +31,12 @@ export default function HtmlPage({
     }
 
     const cleanupHeader = wireHeaderChrome(root);
+    const cleanupAccordion = wireAccordionGroup(root);
     const cleanupFaq = wireHomeFaqToggle(root);
     const cleanupScrollReveal = wireScrollReveal(root);
     return () => {
       cleanupHeader();
+      cleanupAccordion();
       cleanupFaq();
       cleanupScrollReveal();
     };

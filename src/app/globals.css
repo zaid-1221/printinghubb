@@ -425,6 +425,10 @@ details > summary::-webkit-details-marker {
     grid-template-rows: 1fr;
   }
 
+  [data-component-id="accordion-group"] details[open].accordion-closing > :not(summary) {
+    grid-template-rows: 0fr;
+  }
+
   [data-component-id="accordion-group"] details > :not(summary) > * {
     min-height: 0;
     overflow: hidden;

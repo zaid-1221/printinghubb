@@ -180,10 +180,10 @@ function patchShellMeta(shell: string, collection: HubCollection) {
 }
 
 const FILTER_TAB_ACTIVE_CLASS =
-  "ccat-tab inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label border border-primary hover:bg-espresso hover:text-on-espresso hover:border-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer";
+  "ccat-tab shrink-0 whitespace-nowrap inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label border border-primary hover:bg-espresso hover:text-on-espresso hover:border-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer";
 
 const FILTER_TAB_INACTIVE_CLASS =
-  "ccat-tab inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-surface-container text-on-surface font-label border border-outline hover:border-primary hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer";
+  "ccat-tab shrink-0 whitespace-nowrap inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-surface-container text-on-surface font-label border border-outline hover:border-primary hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer";
 
 function renderFilters(collection: HubCollection) {
   const tabs = collection.filters
@@ -204,7 +204,7 @@ function renderFilters(collection: HubCollection) {
               <h2 class="font-title text-headline-sm text-on-surface">${collection.filterTitle}</h2>
               <p class="font-body text-body-sm text-on-surface-variant">${collection.filterBlurb}</p>
             </div>
-            <div class="flex flex-wrap items-center justify-start lg:justify-end gap-gutter-sm shrink-0" role="tablist" aria-label="${escapeHtml(collection.filterTitle)}">
+            <div class="scrollbar-none flex flex-nowrap items-center justify-start lg:justify-end gap-gutter-sm overflow-x-auto shrink-0 max-w-full" role="tablist" aria-label="${escapeHtml(collection.filterTitle)}">
             ${tabs}
             </div>
           </div>
