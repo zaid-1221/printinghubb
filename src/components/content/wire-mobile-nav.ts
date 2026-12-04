@@ -2,6 +2,11 @@ const DRAWER_MS = 480;
 const SUBMENU_MS = 420;
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
+function submenuDurationMs(): number {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return reduce ? 1 : SUBMENU_MS;
+}
+
 function durationMs(ms: number): number {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return reduce ? Math.min(ms, 220) : ms;
@@ -9,31 +14,6 @@ function durationMs(ms: number): number {
 
 function transitionMs(ms: number): string {
   return `${durationMs(ms)}ms ${EASE}`;
-}
-
-function animateHeight(
-  el: HTMLElement,
-  fromPx: number,
-  toPx: number,
-  ms: number,
-  onDone?: () => void,
-): void {
-  el.style.overflow = "hidden";
-  el.style.transition = `max-height ${transitionMs(ms)}`;
-  el.style.maxHeight = `${fromPx}px`;
-  void el.offsetHeight;
-  el.style.maxHeight = `${toPx}px`;
-
-  let done = false;
-  const finish = () => {
-    if (done) return;
-    done = true;
-    el.removeEventListener("transitionend", finish);
-    onDone?.();
-  };
-
-  el.addEventListener("transitionend", finish);
-  window.setTimeout(finish, durationMs(ms) + 80);
 }
 
 export function wireMobileNavAnimations(root: ParentNode): () => void {
@@ -45,19 +25,48 @@ export function wireMobileNavAnimations(root: ParentNode): () => void {
 
   const cleanups: Array<() => void> = [];
 
-  const drawerContentCapPx = () =>
-    Math.min(nav?.scrollHeight ?? 0, Math.round(window.innerHeight * 0.7));
+  /** Remaining viewport below sticky header — full-screen drawer, no bottom gap. */
+  const drawerFullHeightPx = () => {
+    const top = mobileDrawer?.getBoundingClientRect().top ?? 0;
+    return Math.max(0, Math.round(window.innerHeight - top));
+  };
 
-  const syncDrawerClipHeight = (ms: number) => {
-    if (!mobileDrawer?.classList.contains("is-open") || !clip || !nav) return;
+  const applyDrawerHeight = (px: number) => {
+    if (!clip) return;
+    clip.style.height = `${px}px`;
+    clip.style.maxHeight = `${px}px`;
+  };
 
-    const target = drawerContentCapPx();
-    const from = clip.getBoundingClientRect().height;
-    if (Math.abs(from - target) < 2) return;
+  const clearDrawerHeight = () => {
+    if (!clip) return;
+    clip.style.height = "";
+    clip.style.maxHeight = "";
+    clip.style.transition = "";
+    clip.style.overflow = "";
+  };
 
-    animateHeight(clip, from, target, ms, () => {
-      clip.style.maxHeight = `${target}px`;
-    });
+  const animateDrawerHeight = (
+    fromPx: number,
+    toPx: number,
+    ms: number,
+    onDone?: () => void,
+  ) => {
+    if (!clip) return;
+    clip.style.overflow = "hidden";
+    clip.style.transition = `height ${transitionMs(ms)}, max-height ${transitionMs(ms)}`;
+    applyDrawerHeight(fromPx);
+    void clip.offsetHeight;
+    applyDrawerHeight(toPx);
+
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clip.removeEventListener("transitionend", finish);
+      onDone?.();
+    };
+    clip.addEventListener("transitionend", finish);
+    window.setTimeout(finish, durationMs(ms) + 80);
   };
 
   const setDrawerOpen = (open: boolean) => {
@@ -66,17 +75,16 @@ export function wireMobileNavAnimations(root: ParentNode): () => void {
     if (!open) {
       if (!mobileDrawer.classList.contains("is-open")) return;
 
-      const current = clip.scrollHeight || clip.getBoundingClientRect().height;
+      const current =
+        clip.getBoundingClientRect().height || drawerFullHeightPx();
       nav.style.transition = `opacity ${transitionMs(320)}, transform ${transitionMs(DRAWER_MS)}`;
       nav.style.opacity = "0";
       nav.style.transform = "translateY(-8px)";
 
-      animateHeight(clip, current, 0, DRAWER_MS, () => {
+      animateDrawerHeight(current, 0, DRAWER_MS, () => {
         mobileDrawer.classList.remove("is-open");
         mobileBtn.setAttribute("aria-expanded", "false");
-        clip.style.maxHeight = "";
-        clip.style.transition = "";
-        clip.style.overflow = "";
+        clearDrawerHeight();
         nav.style.transition = "";
         nav.style.opacity = "";
         nav.style.transform = "";
@@ -89,14 +97,14 @@ export function wireMobileNavAnimations(root: ParentNode): () => void {
     mobileDrawer.classList.add("is-open");
     mobileBtn.setAttribute("aria-expanded", "true");
 
-    const cap = drawerContentCapPx();
+    const full = drawerFullHeightPx();
     nav.style.transition = `opacity ${transitionMs(400)}, transform ${transitionMs(DRAWER_MS)}`;
     nav.style.opacity = "0";
     nav.style.transform = "translateY(-8px)";
 
     requestAnimationFrame(() => {
-      animateHeight(clip, 0, cap, DRAWER_MS, () => {
-        clip.style.maxHeight = `${cap}px`;
+      animateDrawerHeight(0, full, DRAWER_MS, () => {
+        applyDrawerHeight(full);
       });
       nav.style.opacity = "1";
       nav.style.transform = "translateY(0)";
@@ -110,6 +118,13 @@ export function wireMobileNavAnimations(root: ParentNode): () => void {
     };
     mobileBtn.addEventListener("click", onMenuClick);
     cleanups.push(() => mobileBtn.removeEventListener("click", onMenuClick));
+
+    const onResize = () => {
+      if (!mobileDrawer.classList.contains("is-open")) return;
+      applyDrawerHeight(drawerFullHeightPx());
+    };
+    window.addEventListener("resize", onResize);
+    cleanups.push(() => window.removeEventListener("resize", onResize));
   }
 
   if (mobileNav) {
@@ -123,30 +138,36 @@ export function wireMobileNavAnimations(root: ParentNode): () => void {
       if (!summary || !submenuClip) continue;
 
       const onSummaryClick = (event: MouseEvent) => {
+        if (!details.open) return;
+
         event.preventDefault();
 
-        const willOpen = !details.open;
-
-        if (willOpen) {
-          details.open = true;
-          const target = submenuClip.scrollHeight;
-          syncDrawerClipHeight(SUBMENU_MS);
-          animateHeight(submenuClip, 0, target, SUBMENU_MS, () => {
-            submenuClip.style.maxHeight = "";
-            submenuClip.style.transition = "";
-            submenuClip.style.overflow = "";
-            syncDrawerClipHeight(0);
-          });
-        } else {
-          const start = submenuClip.scrollHeight;
-          animateHeight(submenuClip, start, 0, SUBMENU_MS, () => {
-            details.open = false;
-            submenuClip.style.maxHeight = "";
-            submenuClip.style.transition = "";
-            submenuClip.style.overflow = "";
-            syncDrawerClipHeight(SUBMENU_MS);
-          });
+        if (submenuDurationMs() <= 1) {
+          details.open = false;
+          return;
         }
+
+        if (details.classList.contains("mobile-nav-closing")) return;
+
+        details.classList.add("mobile-nav-closing");
+
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          submenuClip.removeEventListener("transitionend", onTransitionEnd);
+          details.classList.remove("mobile-nav-closing");
+          details.open = false;
+        };
+
+        const onTransitionEnd = (transitionEvent: TransitionEvent) => {
+          if (transitionEvent.target !== submenuClip) return;
+          if (transitionEvent.propertyName !== "grid-template-rows") return;
+          finish();
+        };
+
+        submenuClip.addEventListener("transitionend", onTransitionEnd);
+        window.setTimeout(finish, submenuDurationMs() + 80);
       };
 
       summary.addEventListener("click", onSummaryClick);
