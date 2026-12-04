@@ -143,6 +143,32 @@ function rewriteContactCtas(html: string, pageId: PageId): string {
   return out;
 }
 
+const FEATURED_CAPABILITY_WA: Record<string, string> = {
+  "Inquire About Packaging →": "Structural Packaging Design",
+  "Request Finish Samples →": "Specialty Finishing / Finish Samples",
+};
+
+/** Services page: Featured Capabilities text links → WhatsApp with service context. */
+function rewriteFeaturedCapabilityLinks(html: string, pageId: PageId): string {
+  if (isLegalInfoPage(pageId)) {
+    return html;
+  }
+
+  let out = html;
+  for (const [label, topic] of Object.entries(FEATURED_CAPABILITY_WA)) {
+    const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pattern = new RegExp(
+      `<a href="#final-quote-cta" class="font-label text-label-md text-primary-emphasis hover:text-on-surface transition-colors">${escaped}</a>`,
+    );
+    const url = whatsAppQuoteUrl(topic);
+    out = out.replace(
+      pattern,
+      `<a href="${url}" ${SOCIAL_LINK_ATTRS} class="font-label text-label-md text-primary-emphasis hover:text-on-surface transition-colors">${label}</a>`,
+    );
+  }
+  return out;
+}
+
 const PRODUCT_CARD_QUOTE_ANCHOR =
   /<a href="[^"]*" class="flex-1 inline-flex items-center justify-center px-gutter-sm py-2\.5 rounded-(?:sm|full) bg-primary[^"]*"[^>]*>\s*<span[^>]*>\s*Quote\s*<\/span>\s*<\/a>/;
 
@@ -444,6 +470,7 @@ export function rewritePageLinks(html: string, pageId: PageId): string {
 
   out = rewriteContactNavLinks(out);
   out = rewriteContactCtas(out, pageId);
+  out = rewriteFeaturedCapabilityLinks(out, pageId);
   out = rewriteProductCardQuoteLinks(out);
   out = rewritePrintingHubNavPaths(out, pageId);
   out = rewriteBrandHomeLink(out, pageId);
