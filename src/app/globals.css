@@ -569,15 +569,31 @@ nav[aria-label="Mobile navigation"] summary .material-symbols-outlined {
   :is(
     [data-component-variant="primary"],
     [class*="bg-primary"][class*="hover:bg-espresso"]
-  ):is(:hover, :focus-visible)::before {
+  ):focus-visible::before {
     transform: scaleX(1);
   }
 
   :is(
     [data-component-variant="primary"],
     [class*="bg-primary"][class*="hover:bg-espresso"]
-  ):is(:hover, :focus-visible) {
+  ):focus-visible {
     background-color: var(--color-primary) !important;
+  }
+
+  @media (width >= 48rem) {
+    :is(
+      [data-component-variant="primary"],
+      [class*="bg-primary"][class*="hover:bg-espresso"]
+    ):hover::before {
+      transform: scaleX(1);
+    }
+
+    :is(
+      [data-component-variant="primary"],
+      [class*="bg-primary"][class*="hover:bg-espresso"]
+    ):hover {
+      background-color: var(--color-primary) !important;
+    }
   }
 
   :is(
@@ -626,7 +642,7 @@ nav[aria-label="Mobile navigation"] summary .material-symbols-outlined {
     a.rounded-sm.bg-surface-container.font-label[class*="border-outline"]:where(
       .inline-flex.items-center.justify-center
     )
-  ):is(:hover, :focus-visible)::before {
+  ):focus-visible::before {
     transform: scaleX(1);
   }
 
@@ -635,9 +651,30 @@ nav[aria-label="Mobile navigation"] summary .material-symbols-outlined {
     a.rounded-sm.bg-surface-container.font-label[class*="border-outline"]:where(
       .inline-flex.items-center.justify-center
     )
-  ):is(:hover, :focus-visible) {
+  ):focus-visible {
     background-color: var(--color-surface-container) !important;
     border-color: var(--color-primary) !important;
+  }
+
+  @media (width >= 48rem) {
+    :is(
+      [data-component-variant="secondary"],
+      a.rounded-sm.bg-surface-container.font-label[class*="border-outline"]:where(
+        .inline-flex.items-center.justify-center
+      )
+    ):hover::before {
+      transform: scaleX(1);
+    }
+
+    :is(
+      [data-component-variant="secondary"],
+      a.rounded-sm.bg-surface-container.font-label[class*="border-outline"]:where(
+        .inline-flex.items-center.justify-center
+      )
+    ):hover {
+      background-color: var(--color-surface-container) !important;
+      border-color: var(--color-primary) !important;
+    }
   }
 
   :is(
@@ -682,15 +719,31 @@ nav[aria-label="Mobile navigation"] summary .material-symbols-outlined {
   :is(
     [data-component-variant="with-icon"],
     [class*="bg-espresso"][class*="hover:bg-primary"]
-  ):is(:hover, :focus-visible)::before {
+  ):focus-visible::before {
     transform: scaleX(1);
   }
 
   :is(
     [data-component-variant="with-icon"],
     [class*="bg-espresso"][class*="hover:bg-primary"]
-  ):is(:hover, :focus-visible) {
+  ):focus-visible {
     background-color: var(--color-espresso) !important;
+  }
+
+  @media (width >= 48rem) {
+    :is(
+      [data-component-variant="with-icon"],
+      [class*="bg-espresso"][class*="hover:bg-primary"]
+    ):hover::before {
+      transform: scaleX(1);
+    }
+
+    :is(
+      [data-component-variant="with-icon"],
+      [class*="bg-espresso"][class*="hover:bg-primary"]
+    ):hover {
+      background-color: var(--color-espresso) !important;
+    }
   }
 
   :is(
@@ -725,7 +778,6 @@ button.size-pill,
   color: inherit;
 }
 
-.whatsapp-fab-wrap:hover .whatsapp-fab__btn,
 .whatsapp-fab-wrap:focus-visible .whatsapp-fab__btn {
   animation-play-state: paused;
   transform: scale(1.05);
@@ -733,6 +785,17 @@ button.size-pill,
   box-shadow:
     0 10px 25px rgb(37 33 29 / 0.2),
     0 4px 10px rgb(37 211 102 / 0.35);
+}
+
+@media (width >= 48rem) {
+  .whatsapp-fab-wrap:hover .whatsapp-fab__btn {
+    animation-play-state: paused;
+    transform: scale(1.05);
+    background-color: #1ebe5d;
+    box-shadow:
+      0 10px 25px rgb(37 33 29 / 0.2),
+      0 4px 10px rgb(37 211 102 / 0.35);
+  }
 }
 
 .whatsapp-fab-wrap:focus-visible {
@@ -760,12 +823,20 @@ button.size-pill,
   will-change: transform;
 }
 
-.whatsapp-fab-wrap:hover .whatsapp-fab__label,
 .whatsapp-fab-wrap:focus-visible .whatsapp-fab__label {
   animation-play-state: paused;
   opacity: 1;
   visibility: visible;
   transform: translateX(0);
+}
+
+@media (width >= 48rem) {
+  .whatsapp-fab-wrap:hover .whatsapp-fab__label {
+    animation-play-state: paused;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
 }
 
 @media (width >= 1024px) {
@@ -1069,14 +1140,64 @@ button.size-pill,
   }
 }
 
-/* Category / portfolio filter pills — readable label on dark hover fill */
-@media (hover: hover) {
-  :is(button.cat-tab, button.portfolio-tab, button.detail-tab)[aria-selected="false"]:is(
-      :hover,
-      :focus-visible
-    ) {
+/* Category / portfolio filter pills — readable label on dark hover fill (tablet+) */
+@media (width >= 48rem) {
+  :is(button.cat-tab, button.portfolio-tab, button.detail-tab)[aria-selected="false"]:focus-visible {
     background-color: var(--color-espresso);
     border-color: var(--color-espresso);
     color: var(--color-on-espresso);
+  }
+
+  @media (hover: hover) {
+    :is(button.cat-tab, button.portfolio-tab, button.detail-tab)[aria-selected="false"]:hover {
+      background-color: var(--color-espresso);
+      border-color: var(--color-espresso);
+      color: var(--color-on-espresso);
+    }
+  }
+}
+
+/* Neutralize Tailwind hover utilities on buttons below tablet (avoids sticky tap hover) */
+@media (width < 48rem) {
+  [data-component-variant="primary"]:hover:not(:focus-visible) {
+    background-color: var(--color-primary) !important;
+    color: var(--color-on-primary) !important;
+    border-color: var(--color-primary) !important;
+  }
+
+  [data-component-variant="secondary"]:hover:not(:focus-visible) {
+    background-color: var(--color-surface-container) !important;
+    color: var(--color-on-surface) !important;
+    border-color: var(--color-outline) !important;
+  }
+
+  [data-component-variant="icon"]:hover:not(:focus-visible) {
+    background-color: var(--color-surface-container) !important;
+    color: var(--color-on-surface) !important;
+    border-color: var(--color-outline-variant) !important;
+  }
+
+  [data-component-variant="with-icon"]:hover:not(:focus-visible) {
+    background-color: var(--color-espresso) !important;
+    color: var(--color-on-espresso) !important;
+    border-color: var(--color-espresso) !important;
+  }
+
+  :is(
+    button.cat-tab,
+    button.portfolio-tab,
+    button.detail-tab,
+    button.ptype-tab,
+    button.ccat-tab,
+    button.wtype-tab
+  )[aria-selected="false"]:hover:not(:focus-visible) {
+    background-color: var(--color-surface-container) !important;
+    border-color: var(--color-outline) !important;
+    color: var(--color-on-surface) !important;
+  }
+
+  button[type="submit"]:hover:not(:focus-visible) {
+    background-color: var(--color-espresso) !important;
+    color: var(--color-on-espresso) !important;
   }
 }
