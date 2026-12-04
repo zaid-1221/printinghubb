@@ -690,7 +690,7 @@ nav[aria-label="Mobile navigation"] summary .material-symbols-outlined {
   /* Dark CTAs: primary gold wipe on hover */
   :is(
     [data-component-variant="with-icon"],
-    [class*="bg-espresso"][class*="hover:bg-primary"]
+    [class*="bg-espresso"][class*="hover:bg-primary"]:not(.about-cta-ghost)
   ) {
     position: relative;
     overflow: hidden;
@@ -702,7 +702,7 @@ nav[aria-label="Mobile navigation"] summary .material-symbols-outlined {
 
   :is(
     [data-component-variant="with-icon"],
-    [class*="bg-espresso"][class*="hover:bg-primary"]
+    [class*="bg-espresso"][class*="hover:bg-primary"]:not(.about-cta-ghost)
   )::before {
     content: "";
     position: absolute;
@@ -718,14 +718,14 @@ nav[aria-label="Mobile navigation"] summary .material-symbols-outlined {
 
   :is(
     [data-component-variant="with-icon"],
-    [class*="bg-espresso"][class*="hover:bg-primary"]
+    [class*="bg-espresso"][class*="hover:bg-primary"]:not(.about-cta-ghost)
   ):focus-visible::before {
     transform: scaleX(1);
   }
 
   :is(
     [data-component-variant="with-icon"],
-    [class*="bg-espresso"][class*="hover:bg-primary"]
+    [class*="bg-espresso"][class*="hover:bg-primary"]:not(.about-cta-ghost)
   ):focus-visible {
     background-color: var(--color-espresso) !important;
   }
@@ -733,14 +733,14 @@ nav[aria-label="Mobile navigation"] summary .material-symbols-outlined {
   @media (width >= 48rem) {
     :is(
       [data-component-variant="with-icon"],
-      [class*="bg-espresso"][class*="hover:bg-primary"]
+      [class*="bg-espresso"][class*="hover:bg-primary"]:not(.about-cta-ghost)
     ):hover::before {
       transform: scaleX(1);
     }
 
     :is(
       [data-component-variant="with-icon"],
-      [class*="bg-espresso"][class*="hover:bg-primary"]
+      [class*="bg-espresso"][class*="hover:bg-primary"]:not(.about-cta-ghost)
     ):hover {
       background-color: var(--color-espresso) !important;
     }
@@ -748,7 +748,7 @@ nav[aria-label="Mobile navigation"] summary .material-symbols-outlined {
 
   :is(
     [data-component-variant="with-icon"],
-    [class*="bg-espresso"][class*="hover:bg-primary"]
+    [class*="bg-espresso"][class*="hover:bg-primary"]:not(.about-cta-ghost)
   ) > * {
     position: relative;
     z-index: 1;
@@ -988,6 +988,7 @@ button.size-pill,
 
 /* Client brand marquee (right → left, infinite) */
 .brand-marquee {
+  --brand-marquee-gap: clamp(2.5rem, 6vw, 5rem);
   overflow: hidden;
   mask-image: linear-gradient(
     to right,
@@ -1009,8 +1010,9 @@ button.size-pill,
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: clamp(2.5rem, 6vw, 5rem);
-  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+  gap: var(--brand-marquee-gap);
+  /* End spacing == logo gap so the duplicated set joins without a dead zone */
+  padding-inline-end: var(--brand-marquee-gap);
 }
 
 .brand-marquee__logo {
@@ -1035,10 +1037,14 @@ button.size-pill,
 
 @keyframes brand-marquee-scroll {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(
+      calc(-1 * var(--brand-marquee-distance, 50%)),
+      0,
+      0
+    );
   }
 }
 
@@ -1200,4 +1206,47 @@ button.size-pill,
     background-color: var(--color-espresso) !important;
     color: var(--color-on-espresso) !important;
   }
+}
+
+/* About CTA — ghost button on espresso band (skip shared button wipes) */
+a.about-cta-ghost {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  color: var(--color-on-espresso);
+  background-color: transparent;
+  border-color: color-mix(in srgb, var(--color-on-espresso) 45%, transparent);
+}
+
+a.about-cta-ghost::before {
+  content: none !important;
+  display: none !important;
+}
+
+a.about-cta-ghost > * {
+  position: relative;
+  z-index: 1;
+  color: inherit;
+}
+
+@media (hover: hover) and (width >= 48rem) {
+  a.about-cta-ghost:hover {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-on-primary) !important;
+  }
+
+  a.about-cta-ghost:hover > * {
+    color: var(--color-on-primary) !important;
+  }
+}
+
+a.about-cta-ghost:focus-visible {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-on-primary) !important;
+}
+
+a.about-cta-ghost:focus-visible > * {
+  color: var(--color-on-primary) !important;
 }

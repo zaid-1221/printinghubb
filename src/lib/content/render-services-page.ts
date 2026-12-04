@@ -4,6 +4,7 @@ import { join } from "node:path";
 import {
   PRINTING_HUB_CATEGORIES,
   PRINTING_HUB_CATEGORY_FILTERS,
+  catalogCategoryImageSrc,
 } from "./printing-hub-categories";
 
 const SHELL_PATH = join(process.cwd(), "src/content/pages/categories.html");
@@ -17,10 +18,6 @@ function escapeHtml(text: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-}
-
-function catalogImageSrc(catalogDir: string): string {
-  return `/catalog/${catalogDir}/01.jpg`;
 }
 
 function renderFilterTabs() {
@@ -40,7 +37,7 @@ function renderFilterTabs() {
 
 function renderCategoryCards() {
   return PRINTING_HUB_CATEGORIES.map((cat) => {
-    const img = catalogImageSrc(cat.catalogDir);
+    const img = catalogCategoryImageSrc(cat);
     return `            <a href="/collections/${cat.slug}" data-cat="${cat.group}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="cat-card group bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col h-full hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-card-lift ease-card-lift">
               <div class="aspect-[4/3] bg-surface-container-low overflow-hidden">
                 <img src="${img}" alt="${escapeHtml(cat.label)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-image-zoom ease-image-zoom" onerror="this.src='https://images.unsplash.com/photo-1568667256549-094345857637?w=800&q=80'">

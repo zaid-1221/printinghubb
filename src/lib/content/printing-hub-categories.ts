@@ -8,8 +8,16 @@ export type PrintingHubCategory = {
   group: PrintingHubCategoryGroup;
   /** Path under `public/catalog/` for card image (`01.jpg`). */
   catalogDir: string;
+  /** Filename under `catalogDir` for category cards (default `01.jpg`). */
+  catalogImage?: string;
   blurb: string;
 };
+
+export function catalogCategoryImageSrc(
+  cat: Pick<PrintingHubCategory, "catalogDir" | "catalogImage">,
+): string {
+  return `/catalog/${cat.catalogDir}/${cat.catalogImage ?? "01.jpg"}`;
+}
 
 export const PRINTING_HUB_CATEGORY_FILTERS: Array<{
   id: "all" | PrintingHubCategoryGroup;
@@ -210,6 +218,7 @@ export const PRINTING_HUB_CATEGORIES: PrintingHubCategory[] = [
     label: "Magnet Box",
     group: "packaging",
     catalogDir: "magnet-boxes",
+    catalogImage: "07.jpg",
     blurb: "Rigid magnetic gift boxes for retail and corporate kits.",
   },
   {

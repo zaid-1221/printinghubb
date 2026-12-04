@@ -27,7 +27,7 @@ function stripImportedHtmlMetadata(html: string): string {
   return html.replace(/\s+data-stitch-[a-z0-9-]+="[^"]*"/gi, "");
 }
 
-const HERO_IMG_HINT = /hero_showcase|product_tee\.jpg/i;
+const HERO_IMG_HINT = /hero_showcase|about-hero\.jpg|product_tee\.jpg/i;
 
 /**
  * Portable img attrs (no next/image) so Vercel and Hostinger static hosts both benefit.

@@ -1,5 +1,6 @@
 import {
   PRINTING_HUB_CATEGORIES,
+  catalogCategoryImageSrc,
   type PrintingHubCategory,
 } from "./printing-hub-categories";
 
@@ -71,12 +72,8 @@ function categoriesInNavOrder(slugs: readonly string[]): PrintingHubCategory[] {
   return items;
 }
 
-function catalogImageSrc(catalogDir: string): string {
-  return `/catalog/${catalogDir}/01.jpg`;
-}
-
 function renderNavCategoryCard(cat: PrintingHubCategory): string {
-  const img = catalogImageSrc(cat.catalogDir);
+  const img = catalogCategoryImageSrc(cat);
   return `            <a href="/collections/${cat.slug}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col h-full hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-card-lift ease-card-lift">
               <div class="aspect-[4/3] bg-surface-container-low overflow-hidden">
                 <img src="${img}" alt="${escapeHtml(cat.label)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-image-zoom ease-image-zoom" onerror="this.src='https://images.unsplash.com/photo-1568667256549-094345857637?w=800&q=80'">

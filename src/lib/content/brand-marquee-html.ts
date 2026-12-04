@@ -6,7 +6,7 @@ function renderLogoGroup(options: { ariaHidden?: boolean }): string {
   const aria = options.ariaHidden ? ' aria-hidden="true"' : "";
   const figures = PRINTING_HUB_CLIENT_LOGOS.map(
     ({ src, alt }) =>
-      `<figure class="brand-marquee__logo"><img src="${src}" alt="${alt}" width="220" height="80" loading="lazy" decoding="async" class="brand-marquee__img"></figure>`,
+      `<figure class="brand-marquee__logo"><img src="${src}" alt="${alt}" width="220" height="80" loading="eager" decoding="async" class="brand-marquee__img"></figure>`,
   ).join("\n  ");
 
   return `<div class="brand-marquee__group"${aria}>\n  ${figures}\n</div>`;
