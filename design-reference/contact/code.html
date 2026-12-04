@@ -1,0 +1,631 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Printing Hub</title>
+  <meta name="description" content="Get in touch with Printing Hub for custom printing, packaging consultations, bulk orders, and studio visits.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F7F2E9',
+        'on-surface': '#25211D',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#25211D',
+        'surface-container-low': '#FAF6EE',
+        'surface-container-high': '#E9DFD0',
+        'on-surface-container-high': '#25211D',
+        'on-surface-variant': '#655D50',
+        'primary': '#C6A76A',
+        'on-primary': '#25211D',
+        'primary-emphasis': '#735B26',
+        'on-primary-emphasis': '#FFFFFF',
+        'secondary': '#A18B70',
+        'on-secondary': '#25211D',
+        'espresso': '#25211D',
+        'on-espresso': '#F7F2E9',
+        'outline': '#D0C5B5',
+        'outline-variant': '#E9DFD0',
+        'success': '#3F624D',
+        'on-success': '#FFFFFF',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'card-lift': '300ms',
+        'image-zoom': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'image-zoom': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-zoom': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col">
+
+    <!-- Slim Announcement Bar -->
+    <div class="bg-surface-container-high border-b border-outline-variant px-gutter-md py-2 text-center">
+      <p class="font-label text-label-md text-on-surface tracking-wide">
+        Premium Custom Printing  |  Bulk Orders Available  |  Get a Free Quote
+      </p>
+    </div>
+
+    <!-- Global Sticky Header (Shell Parity) -->
+    <header class="sticky top-0 z-40 bg-surface-container border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl h-14 lg:h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Logo -->
+        <a href="../homepage/code.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="w-8 h-8 rounded-sm border border-primary bg-surface flex items-center justify-center text-primary-emphasis font-display text-title-md">A</span>
+          <span class="font-display text-headline-sm text-on-surface tracking-tight">PRINTING HUB</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../homepage/code.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Home</a>
+
+          <!-- Services Mega Menu Trigger -->
+          <div class="relative group">
+            <button type="button" id="services-menu-btn" aria-expanded="false" aria-controls="services-mega-menu" class="inline-flex items-center gap-1 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change py-2 cursor-pointer">
+              <span>Services</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:rotate-180" aria-hidden="true">expand_more</span>
+            </button>
+
+            <!-- Mega Menu Panel -->
+            <div id="services-mega-menu" class="hidden group-hover:block focus-within:block absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[720px] z-50">
+              <div class="bg-surface-container border border-outline rounded-md p-gutter-lg shadow-lg grid grid-cols-3 gap-gutter-md">
+                <a href="../product-detail/code.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA75hgoAB1UUUF-WnpRfvj9_caPd22YnzQnSeMPvAQIhNhQZJkle8xEdx3a3eUw3rZAWbPUqkgxFvmD4or_4SkZ4hZXFK6Fg0aIUxoTUNuyWVUKzTn2v4r3ff29GzAhXSpU6UGCNQpGWQMs5ySZqvqsjCOodXdjbiFGNG1svF3aKdzU_GgC5r8lm-IPyZ6dvhAFim5qb6-bEgS7UlmzksSt7jAgTMHtyJRBPceWlSTWYCWc0T4FBcGHG9I" alt="Custom T-Shirts" class="w-12 h-12 rounded-sm object-cover shrink-0">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Custom T-Shirts</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Screen &amp; DTG print</p>
+                  </div>
+                </a>
+                <a href="../services/code.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDy2hE0fcd1MHG1_ceTPFkM1Bh3FS6m_u_QSKnYes-FwqT_RrCKTRwyO8g_L3phpPJ9UHhB_ZHMV1V5DZsI3-gQm_modqXWGjs8NvyRnhUhsmn7jHWccA-OvoM4CBdGvXbAlt73M5_CEA2O8CXNqzJ5l7qUbdbOjsTA6KudfJqcNkKNQJoGEWvFG2Mz2FwE_brIgPMgE8f-yIHD1sewFKOWvsPkW46ESwnvJ7fEMalDx52wBkHdCg" alt="Custom Caps" class="w-12 h-12 rounded-sm object-cover shrink-0">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Custom Caps</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">3D &amp; flat embroidery</p>
+                  </div>
+                </a>
+                <a href="../services/code.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtEcwcYYXnE19E2gr8z3zX_hhG-1wyNZN6oUrtSPSRMfS8u7EGPvUA7poCB9r_zfGj3BViUOqKlhxCVQ7ksJ-xUqXq7-GXoyTLhf7hqpXE6T8j_EDYvE-DOIqdJBSr2rE-DpsnaS7b--HdopYCvFSt0h91EDU2fb7zTb9Sognfu7SAAr7vPy7x2T7n0Jl074an1phaSIvyCQjqYO1UMYz5yGyiq3S0M3mWhnnFlTQkLsUprqQnJfVHE2c6hxZd5ns" alt="Business Cards" class="w-12 h-12 rounded-sm object-cover shrink-0">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Business Cards</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Foil &amp; letterpress</p>
+                  </div>
+                </a>
+                <a href="../services/code.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD922FTgCSWnPmnJDR-VFVrhOOiaDPWhQKgwpRn8GSJQtSqEBBv07HSMXzczOfD8zeT7H_CIh9s6iFrPpkUgZOoLkmxNd2u5EM8FaD40Xl9uR12_hgn3GIRtJBG8APrQG403ffeQLBbM17pPmk5xWIoJYqyDVYeHbaWo2qi0qUGNacpaN-Q2dVA5w7N5e0xTjKgpJbsPVbtcfDxiGlprmvA2GNgLAwPf5MERAmPRgrYjRzB28NR-J1e_P1y" alt="Packaging Boxes" class="w-12 h-12 rounded-sm object-cover shrink-0">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Packaging Boxes</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Rigid &amp; folding cartons</p>
+                  </div>
+                </a>
+                <a href="../services/code.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCH90LNoBSY16uv7qvB1bswQgLVZ1Hyj-mYhGnwHKCTckFH2ispLZMUDj0hO422HhXeqxkms33pkuKtQKT7PHRCLFqtmJEyYWDc_41zw8Uhxr62o_CvswdVl87wp_uT3nr26j_c0q5IGnniPGZBRyS4sgP2fQ-Qm4CMPky5FPnwd4Ne558wQA7RAfnqjUPyOukTXsRMqI2sve2O9itf7Mdjm2ymZYwwkFA0vwW6rGXQspNtc1_Pn7S8Zrrd" alt="Stickers and Labels" class="w-12 h-12 rounded-sm object-cover shrink-0">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Stickers &amp; Labels</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Die-cut &amp; roll labels</p>
+                  </div>
+                </a>
+                <a href="../services/code.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjRxUeWdrcd4GYRrnYeeZf-1choPUWzzr88IoNYqe6MZcqwJzvZTUneq7pfcsMCi6QAcUaISG96i6BXNgxDGzhXtTzsEZE4a58NHFeBfUwAYaoBGm9dO2ABYEYTRgW4KjsCIYvvn2lWSh_wF-JwmdUL99c8qFzNO0fv3h829TwhlGkRCyZxMXpA6LIeGXrL8BZNT-WQ038Xa0TJUb5B6XuByK5TAYLtf6xWqHDo4MnTixVtRuO" alt="Custom Shopping Bags" class="w-12 h-12 rounded-sm object-cover shrink-0">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Custom Bags</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Boutique &amp; kraft bags</p>
+                  </div>
+                </a>
+                <a href="../services/code.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBh8hdZs5ezyh8dMRV7vuKCj8e2PXlG_c7ZJb-EdVVmnjmG491p4w3VNReJcnGSGKmeV3YG3iJJKT167dHUK7CRe0B__JblS5cWbxhvWGn6-PDE4r4BKAQVR-W2eNkadAKyn4Xr-KDoIQ_2fvBeI2WopVbO79PVqvP65D0ll14MCqAe8vwiLkVFY0usqiCjVliNitp-h1QV5Ai2Up6qG5w6cVPDL2XOmJvywTnsoy6XKheYg1I67yedsg" alt="Flyers and Brochures" class="w-12 h-12 rounded-sm object-cover shrink-0">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Flyers &amp; Brochures</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Editorial print runs</p>
+                  </div>
+                </a>
+                <a href="../wedding-cards/code.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0cIXwjBRpM773y-GYkHM5LvxP7gtDWwZLaY5Pop5aUKLDOFW0ssmP_uybEgog6Fd22AyTsRrV7fHGo30DSagFRzwpy4xO8to0DtXrfxE5upw25gukNImvRme2ZQJG-NysDGO0uRUb0IFggPs8RN_gx-96RobgmVoZ7G1fkv4PSM-n6m7oH8qqj9QtQMpue2hoFBOLXwsXB1eOuu0WF_MWdQM0ckGYS5NNJ9y_NG6Jcl2KNU3L9A" alt="Wedding Cards" class="w-12 h-12 rounded-sm object-cover shrink-0">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Wedding Cards</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Invitations &amp; suites</p>
+                  </div>
+                </a>
+                <a href="../services/code.html" class="flex items-center justify-center p-gutter-sm rounded-sm bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                  <span class="font-label text-label-md text-primary-emphasis">View All Services →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a href="../homepage/code.html#portfolio" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Our Work</a>
+          <a href="../homepage/code.html#why-us" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About Us</a>
+          <a href="#contact-faq" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">FAQ</a>
+          <a href="#contact-main" class="font-label text-label-lg text-on-surface border-b-2 border-primary pb-1 transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="search-toggle-btn" aria-label="Search printing products" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface border border-outline-variant hover:border-primary hover:text-primary-emphasis focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#contact-form-section" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-gutter-lg py-3 rounded-sm bg-primary text-on-primary font-label border border-primary hover:bg-espresso hover:text-on-espresso hover:border-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Get a Quote</span>
+          </a>
+
+          <!-- Mobile Menu Toggle -->
+          <button type="button" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Inline Search Bar -->
+      <div id="header-search-bar" class="hidden border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md">
+        <form class="max-w-3xl mx-auto flex items-center gap-gutter-sm" onsubmit="event.preventDefault();">
+          <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search custom t-shirts, rigid boxes, wedding cards..." aria-label="Search catalog" class="w-full bg-surface-container border border-outline rounded-sm px-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+          <button type="submit" class="px-gutter-md py-2 rounded-sm bg-espresso text-on-espresso font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change cursor-pointer">
+            Search
+          </button>
+        </form>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-outline-variant bg-surface-container px-gutter-lg py-gutter-lg">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-md">
+          <a href="../homepage/code.html" class="font-label text-label-lg text-on-surface-variant py-1 border-b border-outline-variant">Home</a>
+          <a href="../services/code.html" class="font-label text-label-lg text-on-surface-variant py-1 border-b border-outline-variant">Services</a>
+          <a href="../homepage/code.html#portfolio" class="font-label text-label-lg text-on-surface-variant py-1 border-b border-outline-variant">Our Work</a>
+          <a href="../homepage/code.html#why-us" class="font-label text-label-lg text-on-surface-variant py-1 border-b border-outline-variant">About Us</a>
+          <a href="#contact-faq" class="font-label text-label-lg text-on-surface-variant py-1 border-b border-outline-variant">FAQ</a>
+          <a href="#contact-main" class="font-label text-label-lg text-on-surface py-1 border-b border-outline-variant">Contact</a>
+          <a href="#contact-form-section" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg border border-primary">
+            Get a Quote
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contact-main" class="flex-1">
+
+      <!-- Breadcrumb Navigation -->
+      <div class="bg-surface border-b border-outline-variant">
+        <nav aria-label="Breadcrumb" class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-wrap items-center gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <a href="../homepage/code.html" class="hover:text-on-surface transition-colors">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-on-surface font-medium" aria-current="page">Contact Us</span>
+        </nav>
+      </div>
+
+      <!-- Contact Hero -->
+      <section class="bg-surface py-section-sm lg:py-section-lg border-b border-outline-variant">
+        <div class="max-w-4xl mx-auto px-gutter-lg lg:px-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="font-label text-label-sm uppercase tracking-widest text-primary-emphasis">
+            DIRECT STUDIO SUPPORT
+          </span>
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            Let&#39;s Discuss Your Print Project.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">
+            Reach out to our print specialists for material recommendations, sample kits, bulk pricing, or custom packaging dielines.
+          </p>
+        </div>
+      </section>
+
+      <!-- Two-Column Contact Info & Form -->
+      <section id="contact-form-section" class="bg-surface-container-low py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-start">
+
+          <!-- Left Column: Direct Contact Details -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-widest text-primary-emphasis">Reach Us Directly</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Studio &amp; Consultation Details</h2>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Phone Placeholder -->
+              <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-surface border border-primary flex items-center justify-center text-primary-emphasis shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">call</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Phone</p>
+                  <p class="font-body text-body-md text-on-surface-variant">[Phone Number Placeholder]</p>
+                </div>
+              </div>
+
+              <!-- Email Placeholder -->
+              <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-surface border border-primary flex items-center justify-center text-primary-emphasis shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">mail</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Email</p>
+                  <p class="font-body text-body-md text-on-surface-variant">[Email Placeholder]</p>
+                </div>
+              </div>
+
+              <!-- WhatsApp Contact -->
+              <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="w-10 h-10 rounded-full bg-surface border border-primary flex items-center justify-center text-primary-emphasis shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">chat</span>
+                  </span>
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">WhatsApp</p>
+                    <p class="font-body text-body-md text-on-surface-variant">[WhatsApp Link Placeholder]</p>
+                  </div>
+                </div>
+                <a href="#contact-form-section" class="font-label text-label-md text-primary-emphasis hover:text-on-surface transition-colors shrink-0 self-center">
+                  Chat →
+                </a>
+              </div>
+
+              <!-- Office Address Placeholder -->
+              <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-surface border border-primary flex items-center justify-center text-primary-emphasis shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">location_on</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Office &amp; Print Studio</p>
+                  <p class="font-body text-body-md text-on-surface-variant">[Office Address Placeholder — Street, Suite, City, Country]</p>
+                </div>
+              </div>
+
+              <!-- Business Hours Placeholder -->
+              <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-surface border border-primary flex items-center justify-center text-primary-emphasis shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">schedule</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Business Hours</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">[Monday – Friday: 9:00 AM – 6:00 PM Placeholder]</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">[Saturday: 10:00 AM – 3:00 PM Placeholder]</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span class="font-title text-title-sm text-on-surface">Follow Our Studio</span>
+              <div class="flex items-center gap-gutter-sm">
+                <a href="#footer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-surface-container border border-outline flex items-center justify-center text-on-surface hover:border-primary transition-colors">
+                  <span class="font-label text-label-sm">IG</span>
+                </a>
+                <a href="#footer" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-surface-container border border-outline flex items-center justify-center text-on-surface hover:border-primary transition-colors">
+                  <span class="font-label text-label-sm">IN</span>
+                </a>
+                <a href="#footer" aria-label="Pinterest" class="w-10 h-10 rounded-full bg-surface-container border border-outline flex items-center justify-center text-on-surface hover:border-primary transition-colors">
+                  <span class="font-label text-label-sm">PT</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Contact Form -->
+          <div class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs mb-gutter-lg">
+              <h2 class="font-headline text-headline-md text-on-surface">Send Us a Message</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Share your inquiry below and a specialist will respond within one business day.</p>
+            </div>
+
+            <form id="contact-form" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="full-name" class="font-title text-title-sm text-on-surface">Full Name</label>
+                  <input id="full-name" name="fullName" type="text" required placeholder="Your full name" class="w-full bg-surface-container-low border border-outline rounded-sm px-gutter-md py-2.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="email" class="font-title text-title-sm text-on-surface">Email</label>
+                  <input id="email" name="email" type="email" required placeholder="you@company.com" class="w-full bg-surface-container-low border border-outline rounded-sm px-gutter-md py-2.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="phone" class="font-title text-title-sm text-on-surface">Phone Number</label>
+                  <input id="phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" class="w-full bg-surface-container-low border border-outline rounded-sm px-gutter-md py-2.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="service-required" class="font-title text-title-sm text-on-surface">Service Required</label>
+                  <select id="service-required" name="serviceRequired" required class="w-full bg-surface-container-low border border-outline rounded-sm px-gutter-md py-2.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                    <option value>Select a printing service</option>
+                    <option value="Custom T-Shirts">Custom T-Shirts</option>
+                    <option value="Custom Caps">Custom Caps</option>
+                    <option value="Business Cards">Business Cards</option>
+                    <option value="Wedding Cards">Wedding Cards &amp; Suites</option>
+                    <option value="Custom Packaging Boxes">Custom Packaging Boxes</option>
+                    <option value="Stickers &amp; Labels">Stickers &amp; Labels</option>
+                    <option value="Custom Shopping Bags">Custom Shopping Bags</option>
+                    <option value="Flyers &amp; Brochures">Flyers &amp; Brochures</option>
+                    <option value="Promotional Merchandise">Promotional Merchandise</option>
+                    <option value="Other Custom Printing">Other Custom Printing Products</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="message" class="font-title text-title-sm text-on-surface">Message</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Tell us about your quantities, preferred paper or fabric stock, and target delivery date..." class="w-full bg-surface-container-low border border-outline rounded-sm px-gutter-md py-2.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary"></textarea>
+              </div>
+
+              <div class="pt-gutter-xs flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <p class="font-body text-body-sm text-on-surface-variant">We keep your project details and artwork confidential.</p>
+                <!-- COMPONENT: button-primary -->
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded-sm bg-primary text-on-primary font-label border border-primary hover:bg-espresso hover:text-on-espresso hover:border-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Send Message</span>
+                </button>
+              </div>
+
+              <!-- Success State Banner -->
+              <div id="contact-success" class="hidden rounded-sm bg-surface-container-low border border-primary px-gutter-md py-gutter-md flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-success text-[22px]" aria-hidden="true">check_circle</span>
+                <p class="font-body text-body-sm text-on-surface">Thank you. Your message has been received—our studio team will reply shortly.</p>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Google Maps Placeholder -->
+      <section class="bg-surface-container border-b border-outline-variant py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div>
+              <span class="font-label text-label-sm uppercase tracking-widest text-primary-emphasis">Visit Our Studio</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Studio Location Map</h2>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">[Google Maps Embed Placeholder]</p>
+          </div>
+
+          <div class="relative rounded-lg border border-outline bg-surface-container-low min-h-[320px] flex flex-col items-center justify-center p-gutter-xl text-center gap-gutter-md">
+            <div class="w-14 h-14 rounded-full bg-surface-container border border-primary flex items-center justify-center text-primary-emphasis">
+              <span class="material-symbols-outlined text-[28px]">map</span>
+            </div>
+            <div class="max-w-md flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-on-surface">Printing Hub Studio</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">[Office Address Placeholder — Replace with interactive Google Maps iframe]</p>
+            </div>
+            <a href="#contact-form-section" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-surface-container border border-outline font-label text-label-md text-on-surface hover:border-primary transition-colors">
+              <span>View Directions</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact FAQ Section -->
+      <section id="contact-faq" class="bg-surface py-section-lg">
+        <div class="max-w-4xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="text-center flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-widest text-primary-emphasis">Quick Answers</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Frequently Asked Questions</h2>
+          </div>
+
+          <!-- COMPONENT: accordion-group -->
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-outline-variant bg-surface-container border border-outline-variant rounded-md">
+            <details class="group px-gutter-lg py-gutter-md" open>
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none select-none focus-visible:outline-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">How quickly will I receive a response to my inquiry?</span>
+                <span class="material-symbols-outlined text-[20px] text-primary-emphasis group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-sm">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Our print specialists respond to all email and form inquiries within one business day, and urgent WhatsApp messages during studio hours.</p>
+              </div>
+            </details>
+
+            <details class="group px-gutter-lg py-gutter-md">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none select-none focus-visible:outline-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Can I book an in-person consultation to inspect paper and fabric swatches?</span>
+                <span class="material-symbols-outlined text-[20px] text-primary-emphasis group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-sm">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Yes. Mention your preferred date in the message form above to schedule a studio appointment, or request a mailed swatch kit.</p>
+              </div>
+            </details>
+
+            <details class="group px-gutter-lg py-gutter-md">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none select-none focus-visible:outline-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Do you ship custom printing orders internationally?</span>
+                <span class="material-symbols-outlined text-[20px] text-primary-emphasis group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-sm">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Yes. We ship domestically and internationally via tracked courier and freight partners with reinforced export packaging.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Warm Beige Footer (Shell Parity) -->
+    <footer id="footer" class="bg-surface-container-high border-t border-outline text-on-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section-sm lg:py-section-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-sm border border-primary bg-surface flex items-center justify-center text-primary-emphasis font-display text-title-md">A</span>
+            <span class="font-display text-headline-sm text-on-surface">PRINTING HUB</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+            Bespoke custom printing, luxury packaging, and branded apparel crafted for discerning businesses worldwide.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-sm uppercase tracking-wider text-on-surface mb-1">Quick Navigation</h3>
+          <a href="../homepage/code.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Home</a>
+          <a href="../services/code.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Services</a>
+          <a href="../homepage/code.html#portfolio" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Our Work</a>
+          <a href="../homepage/code.html#why-us" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">About Us</a>
+          <a href="#contact-faq" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">FAQ</a>
+          <a href="#contact-form-section" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Get a Quote</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-sm uppercase tracking-wider text-on-surface mb-1">Printing Services</h3>
+          <a href="../product-detail/code.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Custom T-Shirts &amp; Caps</a>
+          <a href="../services/code.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Custom Packaging Boxes</a>
+          <a href="../wedding-cards/code.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Wedding Cards &amp; Suites</a>
+          <a href="../services/code.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Business Cards</a>
+          <a href="../services/code.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Stickers &amp; Labels</a>
+          <a href="../services/code.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Custom Shopping Bags</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-sm uppercase tracking-wider text-on-surface mb-1">Contact Details</h3>
+          <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px] text-primary-emphasis" aria-hidden="true">mail</span>
+            <span>[Email Placeholder]</span>
+          </p>
+          <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px] text-primary-emphasis" aria-hidden="true">call</span>
+            <span>[Phone Number Placeholder]</span>
+          </p>
+          <a href="#contact-form-section" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface flex items-center gap-gutter-xs transition-colors">
+            <span class="material-symbols-outlined text-[16px] text-primary-emphasis" aria-hidden="true">chat</span>
+            <span>[WhatsApp Link Placeholder]</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm pt-gutter-sm">
+            <a href="#footer" aria-label="Instagram" class="w-9 h-9 rounded-full bg-surface-container border border-outline flex items-center justify-center text-on-surface hover:border-primary transition-colors">
+              <span class="font-label text-label-sm">IG</span>
+            </a>
+            <a href="#footer" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-surface-container border border-outline flex items-center justify-center text-on-surface hover:border-primary transition-colors">
+              <span class="font-label text-label-sm">IN</span>
+            </a>
+            <a href="#footer" aria-label="Pinterest" class="w-9 h-9 rounded-full bg-surface-container border border-outline flex items-center justify-center text-on-surface hover:border-primary transition-colors">
+              <span class="font-label text-label-sm">PT</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-outline px-gutter-lg lg:px-gutter-xl py-gutter-md">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant font-body text-body-sm">
+          <p>© 2026 Printing Hub. All rights reserved.</p>
+          <div class="flex items-center gap-gutter-lg">
+            <a href="#footer" class="hover:text-on-surface transition-colors">Privacy Policy</a>
+            <a href="#footer" class="hover:text-on-surface transition-colors">Terms &amp; Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Header & Contact Form Script -->
+  <script>
+    (function () {
+      const searchBtn = document.getElementById('search-toggle-btn');
+      const searchBar = document.getElementById('header-search-bar');
+      if (searchBtn && searchBar) {
+        searchBtn.addEventListener('click', function () {
+          searchBar.classList.toggle('hidden');
+        });
+      }
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileDrawer.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+
+      const form = document.getElementById('contact-form');
+      const successBanner = document.getElementById('contact-success');
+      if (form && successBanner) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          successBanner.classList.remove('hidden');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

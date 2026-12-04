@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Printing Hub Elegant
 
-## Getting Started
+Next.js site for **Printing Hub** — premium custom printing and packaging.
 
-First, run the development server:
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev    # development server (http://localhost:3000)
+npm run build  # production build
+npm run start  # serve production build
+npm run lint   # ESLint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` before production deploy. Optional: `NEXT_PUBLIC_GA_MEASUREMENT_ID` for analytics.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`/contact` and `/contact-us` redirect to WhatsApp. The legacy `/product-detail` demo URL redirects to `/collections/cap`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+printinghubelegent/
+├── design-reference/       # Static HTML mocks (not used at build/runtime)
+├── public/                 # Static assets served at /
+├── src/
+│   ├── app/                # Next.js App Router routes & global styles
+│   │   ├── layout.tsx
+│   │   ├── globals.css
+│   │   ├── page.tsx        # /
+│   │   ├── collections/[slug]/
+│   │   ├── products/[handle]/
+│   │   ├── services/
+│   │   └── wedding-cards/
+│   ├── components/
+│   │   └── content/
+│   │       └── HtmlPage.tsx   # Renders parsed page HTML + inline scripts
+│   ├── content/
+│   │   ├── pages/             # Page markup sources (*.html, *.meta.json, design-system.md)
+│   │   └── partials/          # Nav fragments (sync via scripts/sync-primary-nav.py)
+│   └── lib/
+│       └── content/
+│           ├── pages.ts       # Route slug → HTML filename map
+│           ├── load.ts        # Read & parse page files from disk
+│           ├── parse.ts       # Extract body, metadata, scripts
+│           └── rewrite-links.ts  # Map legacy prototype hrefs to app routes
+├── next.config.ts
+└── package.json
+```
 
-To learn more about Next.js, take a look at the following resources:
+`src/content/pages/product-detail.html` and `pen.html` are **layout shells** for dynamic product/collection pages (not public standalone routes).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding or updating a page
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Place or edit HTML under `src/content/pages/`.
+2. Register the slug in `src/lib/content/pages.ts` (`PAGE_SOURCES`).
+3. Add a route under `src/app/<slug>/page.tsx` that calls `loadPage("<slug>")` and renders `<HtmlPage />`.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Tailwind scans class names from `src/content/pages` via `@source` in `globals.css`.

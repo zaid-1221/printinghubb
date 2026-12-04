@@ -1,0 +1,11 @@
+{
+  "root": true,
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-inline-style": "off",
+    "prefer-native-element": "off",
+    "aria-label-misuse": "off",
+    "no-redundant-for": "off",
+    "element-permitted-content": "off"
+  }
+}
