@@ -273,19 +273,27 @@ function rewriteGlobalServiceAnchors(html: string, pageId: PageId): string {
   return html.replace(/href="#services"/g, 'href="/services"');
 }
 
+/** Footer “Printing Services” column — link text → collection route. */
+const FOOTER_PRINTING_SERVICE_LINKS: Array<[string, string]> = [
+  ["Custom T-Shirts &amp; Caps", "/collections/cap"],
+  ["Custom Packaging Boxes", "/collections/corrugated-box"],
+  ["Business Cards", "/collections/business-cards"],
+  ["Stickers &amp; Labels", "/collections/stickers"],
+  ["Custom Shopping Bags", "/collections/shopping-bags"],
+  ["Flyers &amp; Promotional Merch", "/collections/flyers"],
+];
+
 function rewriteFooterServiceLinks(html: string): string {
-  let out = html.replace(
-    /href="#services"(?=[^>]*>Custom T-Shirts)/g,
-    'href="/collections/cap"',
-  );
-  out = out.replace(
-    /href="\/services"(?=[^>]*>Custom T-Shirts &amp; Caps)/g,
-    'href="/collections/cap"',
-  );
-  out = out.replace(
-    /href="#all-categories"(?=[^>]*>Custom T-Shirts)/g,
-    'href="/collections/cap"',
-  );
+  let out = html;
+
+  for (const [label, route] of FOOTER_PRINTING_SERVICE_LINKS) {
+    const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    out = out.replace(
+      new RegExp(`href="[^"]*"(?=[^>]*>${escaped})`, "g"),
+      `href="${route}"`,
+    );
+  }
+
   out = out.replace(
     /href="#all-categories"(?=[^>]*>Wedding)/gi,
     'href="/wedding-cards"',

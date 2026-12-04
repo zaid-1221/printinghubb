@@ -16,6 +16,60 @@ function transitionMs(ms: number): string {
   return `${durationMs(ms)}ms ${EASE}`;
 }
 
+function animateSubmenuHeight(
+  el: HTMLElement,
+  fromPx: number,
+  toPx: number,
+  ms: number,
+  onDone?: () => void,
+): void {
+  el.style.overflow = "hidden";
+  el.style.transition = `height ${transitionMs(ms)}`;
+  el.style.height = `${fromPx}px`;
+  void el.offsetHeight;
+  el.style.height = `${toPx}px`;
+
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    el.removeEventListener("transitionend", onTransitionEnd);
+    onDone?.();
+  };
+
+  const onTransitionEnd = (event: TransitionEvent) => {
+    if (event.target !== el) return;
+    if (event.propertyName !== "height") return;
+    finish();
+  };
+
+  el.addEventListener("transitionend", onTransitionEnd);
+  window.setTimeout(finish, durationMs(ms) + 80);
+}
+
+function clearSubmenuInlineHeight(el: HTMLElement): void {
+  el.style.height = "";
+  el.style.transition = "";
+  el.style.overflow = "";
+}
+
+/** Measure submenu height without visible flash (brief off-screen layout). */
+function measureSubmenuClip(
+  details: HTMLDetailsElement,
+  clip: HTMLElement,
+): number {
+  const wasOpen = details.open;
+  details.open = true;
+  clip.style.cssText =
+    "position:absolute;left:0;right:0;visibility:hidden;height:auto;overflow:visible;pointer-events:none";
+  const height = clip.scrollHeight;
+  clip.style.cssText = "";
+  if (!wasOpen) {
+    details.open = false;
+  }
+  return height;
+}
+
 export function wireMobileNavAnimations(root: ParentNode): () => void {
   const mobileBtn = root.querySelector<HTMLButtonElement>("#mobile-menu-btn");
   const mobileDrawer = root.querySelector<HTMLElement>("#mobile-nav-drawer");
@@ -128,6 +182,9 @@ export function wireMobileNavAnimations(root: ParentNode): () => void {
   }
 
   if (mobileNav) {
+    mobileNav.classList.add("mobile-nav-js");
+    cleanups.push(() => mobileNav.classList.remove("mobile-nav-js"));
+
     for (const details of mobileNav.querySelectorAll<HTMLDetailsElement>(
       ".mobile-nav-details",
     )) {
@@ -138,41 +195,64 @@ export function wireMobileNavAnimations(root: ParentNode): () => void {
       if (!summary || !submenuClip) continue;
 
       const onSummaryClick = (event: MouseEvent) => {
-        if (!details.open) return;
-
         event.preventDefault();
+        event.stopPropagation();
 
-        if (submenuDurationMs() <= 1) {
-          details.open = false;
+        if (details.classList.contains("mobile-nav-submenu-busy")) return;
+
+        const opening = !details.open;
+        const ms = submenuDurationMs();
+
+        if (opening) {
+          if (ms <= 1) {
+            details.open = true;
+            submenuClip.classList.add("mobile-nav-submenu-settled");
+            return;
+          }
+
+          const target = measureSubmenuClip(details, submenuClip);
+          if (target <= 0) {
+            details.open = true;
+            submenuClip.classList.add("mobile-nav-submenu-settled");
+            return;
+          }
+
+          details.classList.add("mobile-nav-submenu-busy");
+          details.open = true;
+          submenuClip.classList.remove("mobile-nav-submenu-settled");
+          submenuClip.style.height = "0px";
+          submenuClip.style.overflow = "hidden";
+
+          requestAnimationFrame(() => {
+            animateSubmenuHeight(submenuClip, 0, target, SUBMENU_MS, () => {
+              clearSubmenuInlineHeight(submenuClip);
+              submenuClip.classList.add("mobile-nav-submenu-settled");
+              details.classList.remove("mobile-nav-submenu-busy");
+            });
+          });
           return;
         }
 
-        if (details.classList.contains("mobile-nav-closing")) return;
-
-        details.classList.add("mobile-nav-closing");
-
-        let finished = false;
-        const finish = () => {
-          if (finished) return;
-          finished = true;
-          submenuClip.removeEventListener("transitionend", onTransitionEnd);
-          details.classList.remove("mobile-nav-closing");
+        if (ms <= 1) {
           details.open = false;
-        };
+          submenuClip.classList.remove("mobile-nav-submenu-settled");
+          return;
+        }
 
-        const onTransitionEnd = (transitionEvent: TransitionEvent) => {
-          if (transitionEvent.target !== submenuClip) return;
-          if (transitionEvent.propertyName !== "grid-template-rows") return;
-          finish();
-        };
+        details.classList.add("mobile-nav-submenu-busy");
+        submenuClip.classList.remove("mobile-nav-submenu-settled");
 
-        submenuClip.addEventListener("transitionend", onTransitionEnd);
-        window.setTimeout(finish, submenuDurationMs() + 80);
+        const start = submenuClip.getBoundingClientRect().height;
+        animateSubmenuHeight(submenuClip, start, 0, SUBMENU_MS, () => {
+          details.open = false;
+          clearSubmenuInlineHeight(submenuClip);
+          details.classList.remove("mobile-nav-submenu-busy");
+        });
       };
 
-      summary.addEventListener("click", onSummaryClick);
+      summary.addEventListener("click", onSummaryClick, true);
       cleanups.push(() =>
-        summary.removeEventListener("click", onSummaryClick),
+        summary.removeEventListener("click", onSummaryClick, true),
       );
     }
   }
