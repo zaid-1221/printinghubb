@@ -13,6 +13,12 @@ npm run lint   # ESLint
 
 Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` before production deploy. Optional: `NEXT_PUBLIC_GA_MEASUREMENT_ID` for analytics.
 
+**Catalog images:** `public/catalog/` must be a real folder in git (not a symlink to another project). Vercel fails with *Cannot copy … to a subdirectory of itself* when `public/catalog` points at an absolute path on your machine. After updating assets in the legacy `printinghub` repo, refresh with:
+
+```bash
+./scripts/sync-catalog-from-hub.sh
+```
+
 `/contact` and `/contact-us` redirect to WhatsApp. The legacy `/product-detail` demo URL redirects to `/collections/cap`.
 
 ## Project structure
